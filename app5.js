@@ -62,7 +62,13 @@ app.get("/keiyo2/delete/:number", (req, res) => {
   // 本来は削除の確認ページを表示する
   // 本来は削除する番号が存在するか厳重にチェックする
   // 本来ならここにDBとのやり取りが入る
-  station2.splice( req.params.number, 1 );
+  const number = Number( req.params.number );
+  // 整数でない・範囲外の番号は削除しない（"abc"だとspliceが0番目を消してしまうため）
+  if( !Number.isInteger( number ) || number < 0 || number >= station2.length ) {
+    res.status(404).send('指定された駅は存在しません');
+    return;
+  }
+  station2.splice( number, 1 );
   res.redirect('/keiyo2' );
 });
 
