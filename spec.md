@@ -7,7 +7,7 @@
 
 ### 1.1 動作環境
 - Node.js，Express，EJSで動作する．
-- 起動に使うファイルとポート番号は**未定**．
+- `app5.js` で起動し（`npm start`），ポート8080で待ち受ける．`app5.js` には授業の練習用のルート（keiyo2 など）も含まれる．
 - データはサーバの変数（配列）に記録する．サーバを終了するとデータは初期状態に戻る．
 
 ### 1.2 HTTPメソッドとリソース名
@@ -19,7 +19,7 @@
 新規登録 | GET `/<base>/create` | POST `/<base>`
 詳細表示 | GET `/<base>/:number` | -
 編集・更新 | GET `/<base>/edit/:number` | POST `/<base>/update/:number`
-削除 | - | GET `/<base>/delete/:number`
+削除 | GET `/<base>/delete/:number`（確認画面） | POST `/<base>/delete/:number`
 
 システム | `<base>`
 -|-
@@ -30,7 +30,7 @@
 `:number` はデータの**配列の添字（0始まり）**であり，データの `id` とは異なる．
 `/<base>/create` は `/<base>/:number` より前に定義する（逆にすると `create` が `:number` に一致する）．
 
-削除の前に確認画面を挟むかは**未定**．
+削除の前に確認画面を挟む．確認画面で「削除する」を押したときだけ削除し，「やめる」を押したときは詳細へ戻る．
 
 ### 1.3 ページ遷移図
 
@@ -43,7 +43,8 @@ state "新規登録処理 POST /<base>" as insert
 state "詳細表示 GET /<base>/:number" as detail
 state "編集 GET /<base>/edit/:number" as edit
 state "更新処理 POST /<base>/update/:number" as update
-state "削除処理 GET /<base>/delete/:number" as delete
+state "削除確認 GET /<base>/delete/:number" as confirm
+state "削除処理 POST /<base>/delete/:number" as delete
 
 [*] --> list
 list --> create : 追加
@@ -56,7 +57,9 @@ detail --> edit : 編集
 edit --> update : 登録
 update --> list : リダイレクト
 edit --> list : 一覧に戻る
-detail --> delete : 削除
+detail --> confirm : 削除
+confirm --> delete : 削除する
+confirm --> detail : やめる
 delete --> list : リダイレクト
 detail --> list : 一覧に戻る
 ```
@@ -73,12 +76,14 @@ POST `/<base>` | リクエストボディ（各項目） | 新しいidを付け�
 GET `/<base>/:number` | パスパラメータ `number` | なし | 詳細を表示
 GET `/<base>/edit/:number` | パスパラメータ `number` | なし | 編集フォームを表示
 POST `/<base>/update/:number` | パスパラメータ `number`，リクエストボディ（各項目） | 添字 `number` のデータを書き換える | `/<base>` へリダイレクト
-GET `/<base>/delete/:number` | パスパラメータ `number` | 添字 `number` のデータを削除する | `/<base>` へリダイレクト
+GET `/<base>/delete/:number` | パスパラメータ `number` | なし | 削除確認画面を表示
+POST `/<base>/delete/:number` | パスパラメータ `number` | 添字 `number` のデータを削除する | `/<base>` へリダイレクト
 
 - テンプレート・HTMLのファイル名は**未定**．
-- リクエストボディの値は文字列なので，数値の項目をどう変換して記録するかは**未定**．
-- `number` が整数でない，または範囲外の場合の動作は**未定**（エラーページを表示するか，一覧へリダイレクトするか）．
-- 新しいidの決め方は**未定**．`配列の長さ＋1` は削除後に既存のidと重複するため使わない．
+- リクエストボディの値は文字列なので，数値の項目は `Number()` で数値に変換して記録する．変換結果が `NaN` の場合，またはデータ構造の表に範囲を書いた項目（時限，評価，優先度）が範囲外の場合は，登録・更新せず，入力が正しくないことを伝えるページを表示する．
+- チェックボックス（課題の `submitted`）はチェックがないと値が送られないため，値が `"on"` なら `true`，それ以外は `false` として記録する．
+- `number` が「0以上・配列の長さ未満の整数」でない場合は，「データが見つかりません」というページをステータス404で表示する．この判定は詳細・編集・更新・削除確認・削除のすべてのルートで行う．
+- 新しいidはシステムごとのカウンタ変数で決める．カウンタの初期値は初期データのidの最大値＋1とし，新規登録のたびにその値をidに使ってから1増やす．削除してもカウンタは戻さないので，同じidが再び使われることはない．
 
 ## 2. 授業科目管理（`courses`）
 
@@ -104,7 +109,7 @@ room | 文字列 | 教室
 id | 数値 | 課題ID
 course_id | 数値 | どの科目の課題か（科目の `id` と対応）
 title | 文字列 | 課題名
-deadline | 文字列 | 締切（形式は**未定**）
+deadline | 文字列 | 締切（`YYYY-MM-DD` の形式．入力欄は `type="date"`）
 submitted | 真偽値 | 提出済みか（true / false）
 
 ### 2.3 一覧と詳細
@@ -116,8 +121,10 @@ submitted | 真偽値 | 提出済みか（true / false）
 科目のほかに課題というデータがあり，課題の追加・編集・削除は他の2システムにない操作である．
 統一できない理由は**未定**．
 
-- 課題のリソース名は**未定**．
-- 科目を削除したときの課題の扱いは**未定**（一緒に削除する，または削除できないようにする）．
+- 課題のリソース名は `assignments` とし，1.2の表と同じ形のURL（`/assignments/create`，`/assignments/edit/:number` など）を使う．どの科目の課題かは，フォームで受け取る `course_id` で決める．
+- 課題の追加は科目の詳細ページから行い，`course_id` はフォームの隠し項目（`type="hidden"`）で渡す．
+- 課題の登録・更新のとき，`course_id` と一致する `id` の科目が存在しなければ，登録・更新せず，入力が正しくないことを伝えるページを表示する．
+- 科目を削除したときは，`course_id` がその科目の `id` と一致する課題も一緒に削除する．
 
 ## 3. 食堂メニュー（`menu`）
 
