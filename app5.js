@@ -26,6 +26,14 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+
+let wishlist = [
+  { id:1, name:"パソコン", price:150000, priority:5, memo:"今のパソコンが遅い" },
+  { id:2, name:"スイッチ２", price:59980, priority:3, memo:"友達と遊びたい" },
+];
+let wishlistNextId = 3; // 初期データのidの最大値＋1
+
+
 app.get("/keiyo", (req, res) => {
   res.render('db2', { data: station });
 });
@@ -117,6 +125,18 @@ app.post("/keiyo2/update/:number", (req, res) => {
   station2[req.params.number].distance = req.body.distance;
   console.log( station2 );
   res.redirect('/keiyo2' );
+});
+
+app.get("/wishlist", (req, res) => {
+  res.render('wishlist', {data: wishlist} );
+});
+
+app.get("/wishlist/:number", (req, res) => {
+  const number = req.params.number;
+  // ここで number が「0以上・配列の長さ未満の整数」かを調べ，
+  // 違えば 404 のページを返す（spec.md 1.4）
+  const detail = wishlist[ number ];
+  res.render('wishlist_detail', {id: number, data: detail} );
 });
 
 app.get("/hello1", (req, res) => {

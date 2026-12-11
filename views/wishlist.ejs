@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ほしい物リスト</title>
+</head>
+<body>
+  <h2>ほしい物リスト</h2>
+  <table>
+    <tr><th>品名</th><th>値段（円）</th><th>優先度</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><a href="/wishlist/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.price %></td>
+        <td><%= row.priority %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/wishlist/create">追加</a>
+</body>
+</html>
