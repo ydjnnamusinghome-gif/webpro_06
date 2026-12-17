@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>新規登録</title>
+</head>
+<body>
+  <h2>授業科目の新規登録</h2>
+  <form action="/courses" method="POST">
+    <label for="name">科目名:</label>
+    <input type="text" id="name" name="name" required><br>
+    <label for="teacher">担当教員:</label>
+    <input type="text" id="teacher" name="teacher"><br>
+    <label for="day">曜日:</label>
+    <select id="day" name="day">
+      <option value="月">月</option>
+      <option value="火">火</option>
+      <option value="水">水</option>
+      <option value="木">木</option>
+      <option value="金">金</option>
+    </select><br>
+    <label for="period">時限（1〜10）:</label>
+    <input type="number" id="period" name="period" min="1" max="10" step="1" required><br>
+    <label for="credit">単位数:</label>
+    <input type="number" id="credit" name="credit" min="0" step="1" required><br>
+    <label for="room">教室:</label>
+    <input type="text" id="room" name="room"><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/courses">一覧に戻る</a>
+</body>
+</html>

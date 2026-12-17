@@ -1,0 +1,17 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の削除</title>
+</head>
+<body>
+  <h2><%= data.name %>を削除しますか？</h2>
+  <% if( count > 0 ) { %>
+    <p>この科目の課題（<%= count %>件）も一緒に削除されます．</p>
+  <% } %>
+  <form action="/courses/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する">
+  </form>
+  <a href="/courses/<%= id %>">やめる</a>
+</body>
+</html>

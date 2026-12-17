@@ -1,0 +1,30 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/courses/update/<%= id %>" method="POST">
+    <label for="name">科目名:</label>
+    <input type="text" id="name" name="name" value="<%= data.name %>" required><br>
+    <label for="teacher">担当教員:</label>
+    <input type="text" id="teacher" name="teacher" value="<%= data.teacher %>"><br>
+    <label for="day">曜日:</label>
+    <select id="day" name="day">
+      <% for( let d of days ) { %>
+        <option value="<%= d %>" <%= d === data.day ? "selected" : "" %>><%= d %></option>
+      <% } %>
+    </select><br>
+    <label for="period">時限（1〜10）:</label>
+    <input type="number" id="period" name="period" min="1" max="10" step="1" value="<%= data.period %>" required><br>
+    <label for="credit">単位数:</label>
+    <input type="number" id="credit" name="credit" min="0" step="1" value="<%= data.credit %>" required><br>
+    <label for="room">教室:</label>
+    <input type="text" id="room" name="room" value="<%= data.room %>"><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/courses">一覧に戻る</a>
+</body>
+</html>

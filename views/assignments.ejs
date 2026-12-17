@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>課題の一覧</title>
+</head>
+<body>
+  <h2>課題の一覧</h2>
+  <table>
+    <tr><th>課題名</th><th>科目</th><th>締切</th><th>提出</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><a href="/assignments/<%= number %>"><%= row.data.title %></a></td>
+        <td><%= row.courseName %></td>
+        <td><%= row.data.deadline %></td>
+        <td><%= row.data.submitted ? "済" : "未" %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <p>課題の追加は，各科目の詳細ページから行います．</p>
+  <a href="/courses">科目の一覧に戻る</a>
+</body>
+</html>

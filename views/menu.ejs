@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>食堂メニュー</title>
+</head>
+<body>
+  <h2>食堂メニュー</h2>
+  <table>
+    <tr><th>食堂</th><th>メニュー名</th><th>値段（円）</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.cafeteria %></td>
+        <td><a href="/menu/<%= number %>"><%= row.name %></a></td>
+        <td><%= row.price %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/menu/create">追加</a>
+</body>
+</html>

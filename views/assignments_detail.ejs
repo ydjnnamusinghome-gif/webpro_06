@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>科目</td><td><a href="/courses/<%= courseNumber %>"><%= course.name %></a></td></tr>
+    <tr><td>課題名</td><td><%= data.title %></td></tr>
+    <tr><td>締切</td><td><%= data.deadline %></td></tr>
+    <tr><td>提出</td><td><%= data.submitted ? "済" : "未" %></td></tr>
+  </table>
+  <a href="/assignments/edit/<%= id %>">編集</a>
+  <a href="/assignments/delete/<%= id %>">削除</a>
+  <a href="/courses/<%= courseNumber %>">科目に戻る</a>
+</body>
+</html>

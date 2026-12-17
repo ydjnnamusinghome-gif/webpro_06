@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>課題の新規登録</title>
+</head>
+<body>
+  <h2>課題の新規登録</h2>
+  <form action="/assignments" method="POST">
+    <input type="hidden" name="course_id" value="<%= course.id %>">
+    <p>科目：<%= course.name %></p>
+    <label for="title">課題名:</label>
+    <input type="text" id="title" name="title" required><br>
+    <label for="deadline">締切:</label>
+    <input type="date" id="deadline" name="deadline" required><br>
+    <label for="submitted">提出済み:</label>
+    <input type="checkbox" id="submitted" name="submitted"><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/courses">科目の一覧に戻る</a>
+</body>
+</html>

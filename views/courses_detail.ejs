@@ -1,0 +1,39 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>科目名</td><td><%= data.name %></td></tr>
+    <tr><td>担当教員</td><td><%= data.teacher %></td></tr>
+    <tr><td>曜日</td><td><%= data.day %></td></tr>
+    <tr><td>時限</td><td><%= data.period %></td></tr>
+    <tr><td>単位数</td><td><%= data.credit %></td></tr>
+    <tr><td>教室</td><td><%= data.room %></td></tr>
+  </table>
+  <a href="/courses/edit/<%= id %>">編集</a>
+  <a href="/courses/delete/<%= id %>">削除</a>
+
+  <h3>課題</h3>
+  <% if( assignments.length === 0 ) { %>
+    <p>課題はありません．</p>
+  <% } else { %>
+  <table>
+    <tr><th>課題名</th><th>締切</th><th>提出</th></tr>
+    <% for( let row of assignments ) { %>
+      <tr><td><a href="/assignments/<%= row.number %>"><%= row.data.title %></a></td>
+      <td><%= row.data.deadline %></td>
+      <td><%= row.data.submitted ? "済" : "未" %></td></tr>
+    <% } %>
+  </table>
+  <% } %>
+  <a href="/assignments/create?course_id=<%= data.id %>">課題を追加</a>
+  <br>
+  <a href="/courses">一覧に戻る</a>
+</body>
+</html>

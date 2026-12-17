@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>食堂</td><td><%= data.cafeteria %></td></tr>
+    <tr><td>メニュー名</td><td><%= data.name %></td></tr>
+    <tr><td>値段（円）</td><td><%= data.price %></td></tr>
+    <tr><td>味の評価</td><td><%= data.taste %></td></tr>
+    <tr><td>感想</td><td><%= data.comment %></td></tr>
+  </table>
+  <a href="/menu/edit/<%= id %>">編集</a>
+  <a href="/menu/delete/<%= id %>">削除</a>
+  <a href="/menu">一覧に戻る</a>
+</body>
+</html>

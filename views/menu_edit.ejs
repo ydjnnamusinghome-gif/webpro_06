@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/menu/update/<%= id %>" method="POST">
+    <label for="cafeteria">食堂:</label>
+    <input type="text" id="cafeteria" name="cafeteria" value="<%= data.cafeteria %>" required><br>
+    <label for="name">メニュー名:</label>
+    <input type="text" id="name" name="name" value="<%= data.name %>" required><br>
+    <label for="price">値段（円）:</label>
+    <input type="number" id="price" name="price" step="1" value="<%= data.price %>" required><br>
+    <label for="taste">味の評価（1〜5）:</label>
+    <input type="number" id="taste" name="taste" min="1" max="5" step="1" value="<%= data.taste %>" required><br>
+    <label for="comment">感想:</label>
+    <input type="text" id="comment" name="comment" value="<%= data.comment %>"><br>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/menu">一覧に戻る</a>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の削除</title>
+</head>
+<body>
+  <h2><%= data.name %>を削除しますか？</h2>
+  <form action="/wishlist/delete/<%= id %>" method="POST">
+    <input type="submit" value="削除する">
+  </form>
+  <a href="/wishlist/<%= id %>">やめる</a>
+</body>
+</html>
