@@ -144,6 +144,35 @@ submitted | 真偽値 | 提出済みか（true / false）
 - 課題の登録・更新のとき，`course_id` と一致する `id` の科目が存在しなければ，登録・更新せず，入力が正しくないことを伝えるページを表示する．
 - 科目を削除したときは，`course_id` がその科目の `id` と一致する課題も一緒に削除する．
 
+#### 課題のページ遷移図
+
+```mermaid
+stateDiagram-v2
+state "科目の詳細 GET /courses/:number" as course
+state "課題の新規登録 GET /assignments/create?course_id=科目のid" as create
+state "課題の登録処理 POST /assignments" as insert
+state "課題の詳細 GET /assignments/:number" as detail
+state "課題の編集 GET /assignments/edit/:number" as edit
+state "課題の更新処理 POST /assignments/update/:number" as update
+state "課題の削除確認 GET /assignments/delete/:number" as confirm
+state "課題の削除処理 POST /assignments/delete/:number" as delete
+
+course --> create : 課題を追加
+create --> insert : 登録
+insert --> course : リダイレクト
+course --> detail : 課題名をクリック
+detail --> edit : 編集
+edit --> update : 登録
+update --> course : リダイレクト
+detail --> confirm : 削除
+confirm --> delete : 削除する
+confirm --> detail : やめる
+delete --> course : リダイレクト
+detail --> course : 科目に戻る
+```
+
+課題の一覧（GET `/assignments`，科目の一覧の「課題の一覧」から開く）からも，課題名をクリックすると課題の詳細へ移る．
+
 ## 3. 食堂メニュー（`menu`）
 
 ### 3.1 概要
