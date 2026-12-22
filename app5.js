@@ -34,16 +34,16 @@ let wishlist = [
 let wishlistNextId = 3; // 初期データのidの最大値＋1
 
 let menu = [
-  { id:1, cafeteria:"第1食堂", name:"カレーライス", price:350, taste:4, comment:"量が多い" },
+  { id:1, cafeteria:"第1食堂", name:"カルボナーラ", price:350, taste:5, comment:"うますぎる" },
   { id:2, cafeteria:"第1食堂", name:"醤油ラーメン", price:400, taste:3, comment:"" },
-  { id:3, cafeteria:"第2食堂", name:"唐揚げ定食", price:500, taste:5, comment:"一番好き" },
+  { id:3, cafeteria:"第2食堂", name:"キーマカレー", price:500, taste:5, comment:"一番好き" },
 ];
 let menuNextId = 4; // 初期データのidの最大値＋1
 
 let courses = [
-  { id:1, name:"Webプログラミング", teacher:"A先生", day:"木", period:3, credit:2, room:"101教室" },
-  { id:2, name:"線形代数", teacher:"B先生", day:"月", period:1, credit:2, room:"202教室" },
-  { id:3, name:"英語", teacher:"C先生", day:"水", period:2, credit:1, room:"303教室" },
+  { id:1, name:"Webプログラミング", teacher:"須田先生", day:"金", period:3, credit:2, room:"101教室" },
+  { id:2, name:"微分積分", teacher:"東條先生", day:"木", period:1, credit:2, room:"202教室" },
+  { id:3, name:"英語", teacher:"橋本先生", day:"月", period:2, credit:1, room:"303教室" },
 ];
 let coursesNextId = 4; // 初期データのidの最大値＋1
 
@@ -61,9 +61,9 @@ function isValidIndex( str, array ) {
 
 // 数値の項目を変換する．空・数値でない・範囲外・整数でない場合は null を返す
 function toNumber( str, min, max ) {
-  if( typeof str !== "string" || str.trim() === "" ) return null;
+  if( str === undefined || str === "" ) return null;
   const n = Number( str );
-  if( !Number.isInteger( n ) ) return null;
+  if( isNaN( n ) ) return null;
   if( min !== undefined && n < min ) return null;
   if( max !== undefined && n > max ) return null;
   return n;
@@ -78,7 +78,12 @@ function isValidDate( str ) {
 
 // id が一致する科目の添字を返す．見つからなければ -1
 function findCourseIndex( courseId ) {
-  return courses.findIndex( (c) => c.id === courseId );
+  for( let i = 0; i < courses.length; i++ ) {
+    if( courses[ i ].id === courseId ) {
+      return i;
+    }
+  }
+  return -1;
 }
 
 function notFound( res ) {
@@ -345,7 +350,13 @@ app.get("/courses/:number", (req, res) => {
 function readCourse( body ) {
   const period = toNumber( body.period, 1, 10 );
   const credit = toNumber( body.credit, 0 );
-  if( !body.name || !DAYS.includes( body.day ) || period === null || credit === null ) return null;
+  let dayOk = false;
+  for( let i =0; i < DAYS.length; i++){
+    if(DAYS[i] === body.day){
+      dayOk = true;
+    }
+  }
+  if( !body.name || !dayOk || period === null || credit === null) return null;
   return { name: body.name, teacher: body.teacher, day: body.day, period: period, credit: credit, room: body.room };
 }
 
@@ -385,7 +396,12 @@ app.get("/courses/delete/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidIndex( number, courses ) ) return notFound( res );
   const course = courses[ number ];
-  const count = assignments.filter( (a) => a.course_id === course.id ).length;
+  let count = 0;
+  for(let i = 0; i < assignments.length; i++){
+    if(assignments[i].course_id === course.id){
+      count += 1;
+    }
+  }
   res.render('courses_delete', {id: number, data: course, count: count} );
 });
 
@@ -394,7 +410,13 @@ app.post("/courses/delete/:number", (req, res) => {
   const number = req.params.number;
   if( !isValidIndex( number, courses ) ) return notFound( res );
   const courseId = courses[ number ].id;
-  assignments = assignments.filter( (a) => a.course_id !== courseId );
+  const rest = [];
+  for( let i = 0; i < assignments.length; i++ ) {
+    if( assignments[ i ].course_id !== courseId ) {
+      rest.push( assignments[ i ] );
+    }
+  }
+  assignments = rest;
   courses.splice( Number( number ), 1 );
   res.redirect('/courses');
 });
@@ -402,10 +424,15 @@ app.post("/courses/delete/:number", (req, res) => {
 // ===== 授業科目管理（課題） =====
 app.get("/assignments", (req, res) => {
   // 一覧に科目名を出すため，科目名を付けて渡す
-  const list = assignments.map( (a) => {
-    const ci = findCourseIndex( a.course_id );
-    return { data: a, courseName: ci === -1 ? "" : courses[ ci ].name };
-  } );
+    const list = [];
+  for( let i = 0; i < assignments.length; i++ ) {
+    const ci = findCourseIndex( assignments[ i ].course_id );
+    let courseName = "";
+    if( ci !== -1 ) {
+      courseName = courses[ ci ].name;
+    }
+    list.push( { data: assignments[ i ], courseName: courseName } );
+  }
   res.render('assignments', {data: list} );
 });
 
