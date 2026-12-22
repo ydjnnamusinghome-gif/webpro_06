@@ -28,7 +28,7 @@
     <% for( let row of assignments ) { %>
       <tr><td><a href="/assignments/<%= row.number %>"><%= row.data.title %></a></td>
       <td><%= row.data.deadline %></td>
-      <td><%= row.data.submitted ? "済" : "未" %></td></tr>
+      <td><% if( row.data.submitted ) { %>済<% } else { %>未<% } %></td></tr>
     <% } %>
   </table>
   <% } %>

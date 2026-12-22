@@ -54,13 +54,19 @@ let assignments = [
 let assignmentsNextId = 3; // 初期データのidの最大値＋1
 
 // 添字が「0以上・配列の長さ未満の整数」かを調べる
-function isValidIndex( str, array ) {
-  if( !/^[0-9]+$/.test( str ) ) return false;
-  return Number( str ) < array.length;
+function isValidIndex(str, array)
+{
+  for(let i =0; i < array.length; i++){
+    if( "" + i === str){
+      return true;
+    }
+  }
+  return false;
 }
 
 // 数値の項目を変換する．空・数値でない・範囲外・整数でない場合は null を返す
-function toNumber( str, min, max ) {
+function toNumber( str, min, max ) 
+{
   if( str === undefined || str === "" ) return null;
   const n = Number( str );
   if( isNaN( n ) ) return null;
@@ -71,31 +77,38 @@ function toNumber( str, min, max ) {
 
 const DAYS = ["月", "火", "水", "木", "金"];
 
-// 締切が YYYY-MM-DD の形かを調べる
-function isValidDate( str ) {
-  return typeof str === "string" && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test( str );
+// 締切が入力されているかを調べる
+function isValidDate( str )
+{
+  return str !== undefined && str !== "";
 }
 
 // id が一致する科目の添字を返す．見つからなければ -1
-function findCourseIndex( courseId ) {
-  for( let i = 0; i < courses.length; i++ ) {
-    if( courses[ i ].id === courseId ) {
+function findCourseIndex( courseId ) 
+{
+  for( let i = 0; i < courses.length; i++ ) 
+  {
+    if( courses[ i ].id === courseId ) 
+    {
       return i;
     }
   }
   return -1;
 }
 
-function notFound( res ) {
+function notFound( res ) 
+{
   res.status(404).send("<p>データが見つかりません．ブラウザの戻るボタンで戻ってください．</p>");
 }
 
-function badInput( res ) {
+function badInput( res ) 
+{
   res.status(400).send("<p>入力が正しくありません．ブラウザの戻るボタンで戻ってください．</p>");
 }
 
 
-app.get("/keiyo", (req, res) => {
+app.get("/keiyo", (req, res) => 
+{
   res.render('db2', { data: station });
 });
 

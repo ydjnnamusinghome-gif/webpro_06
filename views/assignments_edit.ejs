@@ -14,7 +14,7 @@
     <label for="deadline">締切:</label>
     <input type="date" id="deadline" name="deadline" value="<%= data.deadline %>" required><br>
     <label for="submitted">提出済み:</label>
-    <input type="checkbox" id="submitted" name="submitted" <%= data.submitted ? "checked" : "" %>><br>
+    <input type="checkbox" id="submitted" name="submitted" <% if( data.submitted ) { %>checked<% } %>><br>
     <input type="submit" value="登録">
   </form>
   <a href="/assignments">課題の一覧に戻る</a>

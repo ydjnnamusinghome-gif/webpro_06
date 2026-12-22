@@ -14,7 +14,7 @@
     <label for="day">曜日:</label>
     <select id="day" name="day">
       <% for( let d of days ) { %>
-        <option value="<%= d %>" <%= d === data.day ? "selected" : "" %>><%= d %></option>
+        <option value="<%= d %>" <% if( d === data.day ) { %>selected<% } %>><%= d %></option>
       <% } %>
     </select><br>
     <label for="period">時限（1〜10）:</label>

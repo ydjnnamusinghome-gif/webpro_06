@@ -13,7 +13,7 @@
         <tr><td><a href="/assignments/<%= number %>"><%= row.data.title %></a></td>
         <td><%= row.courseName %></td>
         <td><%= row.data.deadline %></td>
-        <td><%= row.data.submitted ? "済" : "未" %></td></tr>
+        <td><% if( row.data.submitted ) { %>済<% } else { %>未<% } %></td></tr>
         <% number += 1 %>
       <% } %>
   </table>
